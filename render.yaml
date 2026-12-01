@@ -1,0 +1,14 @@
+# Triển khai miễn phí lên Render.com: New + > Blueprint > chọn repo GitHub này
+services:
+  - type: web
+    name: mystudy-backend
+    runtime: node
+    rootDir: ai-backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY   # chỉ cần nếu dùng Trợ lý AI; tin tức chạy không cần key
+        sync: false
+      - key: NEWS_TTL_SECONDS
+        value: "300"
